@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><defs><linearGradient id="ddbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5856"/><stop offset="1" stop-color="#0E2B2A"/></linearGradient><radialGradient id="ddspot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3DC" stop-opacity="0.38"/><stop offset="1" stop-color="#FFF3DC" stop-opacity="0"/></radialGradient><pattern id="dddot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#FFF3DC" opacity="0.1"/></pattern></defs>
+<rect width="400" height="300" fill="url(#ddbg)"/><rect width="400" height="300" fill="url(#dddot)"/>
+<path d="M150 -10 L200 -10 L250 236 L102 236Z" fill="#FFF3DC" opacity="0.1"/>
+<ellipse cx="176" cy="226" rx="120" ry="46" fill="url(#ddspot)"/>
+<ellipse cx="176" cy="238" rx="92" ry="17" fill="#174443" stroke="#1E1733" stroke-width="4"/>
+<ellipse cx="176" cy="234" rx="70" ry="9" fill="#000" opacity="0.22"/>
+<!-- 語り手：口チャックで身ぶり -->
+<path d="M108 160 Q82 150 74 128" fill="none" stroke="#1E1733" stroke-width="13" stroke-linecap="round"/><path d="M108 160 Q82 150 74 128" fill="none" stroke="#FFF3DC" stroke-width="6" stroke-linecap="round"/><circle cx="72" cy="124" r="10" fill="#FFF3DC" stroke="#1E1733" stroke-width="4"/>
+<path d="M248 158 Q270 150 276 126" fill="none" stroke="#1E1733" stroke-width="13" stroke-linecap="round"/><path d="M248 158 Q270 150 276 126" fill="none" stroke="#FFF3DC" stroke-width="6" stroke-linecap="round"/><circle cx="277" cy="121" r="10" fill="#FFF3DC" stroke="#1E1733" stroke-width="4"/>
+<path d="M112 196 C112 152 140 122 176 122 C212 122 240 152 240 196 C240 224 212 234 176 234 C140 234 112 224 112 196Z" fill="#FFF3DC" stroke="#1E1733" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M134 158 Q142 140 158 134" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+<ellipse cx="156" cy="178" rx="5" ry="6" fill="#1E1733"/><ellipse cx="196" cy="178" rx="5" ry="6" fill="#1E1733"/>
+<ellipse cx="140" cy="194" rx="10" ry="6" fill="#FF9FB4"/><ellipse cx="212" cy="194" rx="10" ry="6" fill="#FF9FB4"/>
+<path d="M160 202 H192" stroke="#1E1733" stroke-width="11" stroke-linecap="round"/><path d="M160 202 H192" stroke="#E8466E" stroke-width="6" stroke-linecap="round"/>
+<path d="M166 196 V208 M172 196 V208 M178 196 V208 M184 196 V208" stroke="#1E1733" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M56 120 l-9 -3 M60 108 l-6 -7 M74 106 l1 -9" stroke="#F6B931" stroke-width="4" stroke-linecap="round"/>
+<path d="M288 112 l9 -5 M282 104 l3 -9 M294 124 l9 1" stroke="#F6B931" stroke-width="4" stroke-linecap="round"/>
+<!-- だんだん小さくなる吹き出し -->
+<path d="M58 50 H150 Q162 50 162 62 V86 Q162 98 150 98 H104 L90 112 L92 98 H70 Q58 98 58 86 V62 Q58 50 70 50Z" fill="#F6B931" stroke="#1E1733" stroke-width="4" stroke-linejoin="round"/>
+<path d="M72 64 H146 M72 74 H138 M72 84 H124" stroke="#1E1733" stroke-width="4" stroke-linecap="round"/>
+<path d="M68 56 Q64 58 64 64" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<path d="M188 60 H222 Q232 60 232 70 V82 Q232 92 222 92 H206 L196 102 L197 92 H188 Q178 92 178 82 V70 Q178 60 188 60Z" fill="#79CFE6" stroke="#1E1733" stroke-width="4" stroke-linejoin="round"/>
+<path d="M195 76 H215" stroke="#1E1733" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="268" cy="76" r="15" fill="#E8466E" stroke="#1E1733" stroke-width="4"/>
+<path d="M262 70 L274 82 M274 70 L262 82" stroke="#FFF3DC" stroke-width="4" stroke-linecap="round"/>
+<path d="M160 74 L174 74 M236 76 L248 76" stroke="#FFF3DC" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5" opacity="0.7"/>
+<!-- 当てる人たち -->
+<ellipse cx="312" cy="240" rx="50" ry="9" fill="#000" opacity="0.25"/>
+<path d="M276 238 C275 214 286 196 302 196 C318 196 329 214 328 238 Q302 246 276 238Z" fill="#8FE0A6" stroke="#1E1733" stroke-width="4" stroke-linejoin="round"/>
+<path d="M284 214 Q288 204 296 201" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<ellipse cx="295" cy="218" rx="2.6" ry="3.2" fill="#1E1733"/><ellipse cx="310" cy="218" rx="2.6" ry="3.2" fill="#1E1733"/>
+<ellipse cx="302.5" cy="228" rx="5" ry="4.5" fill="#1E1733"/><ellipse cx="288" cy="225" rx="5" ry="3" fill="#FF9FB4"/><ellipse cx="317" cy="225" rx="5" ry="3" fill="#FF9FB4"/>
+<path d="M314 240 C313 218 323 204 338 204 C353 204 363 218 362 240 Q338 248 314 240Z" fill="#C9A7FF" stroke="#1E1733" stroke-width="4" stroke-linejoin="round"/>
+<path d="M322 220 Q325 211 332 208" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<ellipse cx="332" cy="224" rx="2.6" ry="3.2" fill="#1E1733"/><ellipse cx="346" cy="224" rx="2.6" ry="3.2" fill="#1E1733"/>
+<path d="M333 231 Q339 237 345 231" fill="#1E1733" stroke="#1E1733" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M300 150 L306 150 L304 178 L302 178Z" fill="#F6B931" stroke="#1E1733" stroke-width="3.5" stroke-linejoin="round"/><circle cx="303" cy="187" r="4.5" fill="#F6B931" stroke="#1E1733" stroke-width="3"/>
+<path d="M290 160 l-8 -6 M316 158 l8 -6" stroke="#FFF3DC" stroke-width="3" stroke-linecap="round"/>
+<path d="M336 162 Q338 148 350 148 Q362 148 360 160 Q358 168 350 170 L349 177" fill="none" stroke="#1E1733" stroke-width="10" stroke-linecap="round"/><path d="M336 162 Q338 148 350 148 Q362 148 360 160 Q358 168 350 170 L349 177" fill="none" stroke="#79CFE6" stroke-width="5" stroke-linecap="round"/><circle cx="349" cy="190" r="4.5" fill="#79CFE6" stroke="#1E1733" stroke-width="3"/>
+<!-- キラキラ -->
+<path d="M330 54 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#F6B931" stroke="#1E1733" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M56 160 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#FFF3DC" opacity="0.85"/>
+<path d="M366 112 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="#FFF3DC" opacity="0.8"/>
+<circle cx="40" cy="40" r="3" fill="#E8466E" opacity="0.8"/><circle cx="372" cy="30" r="2.5" fill="#79CFE6" opacity="0.8"/><circle cx="252" cy="40" r="2.5" fill="#FFF3DC" opacity="0.6"/>
+</svg>
