@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ミラクルドリームの遊び方</title>
+<meta name="claude:search" content="ボードゲーム「人生ゲーム ミラクルドリーム」の公式説明書を、やさしい言葉でまとめ直した非公式の遊び方ガイド。準備、ゲームの流れ、マスの意味、ルーレットの当たり数字、お仕事、ミラクルポイント、借金、決算、勝ち負けの計算、追加ボードの使い方を、遊びながら目次から引ける。空色と黄色い道、緑の山のイラストつき。ルールブック、早見表、チートシート。">
+<meta name="description" content="人生ゲーム ミラクルドリームの説明書を、遊びながら引けるようにやさしくまとめたページ">
+<!-- ゲーム棚(index.html)には並べない：自作ゲームではなく説明書のまとめのため -->
+<meta name="game:hidden" content="true">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0c1a24);--ink:light-dark(#12242f,#eaf4f9);--soft:light-dark(#4b606d,#a9bfcb);--line:light-dark(#c9d6dd,#2c4353);
+  --sky:light-dark(#8ed5f5,#12395a);--pale:light-dark(#e3f4fc,#12293a);--card:light-dark(#fff,#16303f);
+  --road:light-dark(#ffd21f,#f2c21a);--sun:light-dark(#ffd21f,#3b3207);--suncard:light-dark(#fff,#211c05);
+  --red:light-dark(#cf1f2e,#d93544);--redink:light-dark(#b81424,#ff8d97);--mp:light-dark(#2459c4,#3a72e0);
+  --blue:#bfe6f7;--pink:#f7bdd6;
+  --grass:light-dark(#4fb562,#1d6a3c);--grass2:light-dark(#3c9c50,#175731);
+  --hill:light-dark(#23884b,#1c6b3d);--hill2:light-dark(#166a38,#124c2b);--hilltop:light-dark(#35a45d,#25814b);
+  --deep:light-dark(#0f5a30,#0e3f25);--sea:light-dark(#1277b8,#0c4a77)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(25px,3.6vw,36px);margin-bottom:.35em}
+h3{font-size:19px;font-weight:900;line-height:1.4;margin:0 0 .3em}
+p{margin:0 0 .8em;max-width:44em}
+ul{margin:0;padding-left:1.2em}li{margin-bottom:.35em}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--mp);outline-offset:3px;border-radius:4px}
+b{font-weight:900}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.lead{font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px}
+.note{font-size:14px;color:var(--soft)}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* はじめの画面 */
+.hero{position:relative;background:var(--sky);overflow:clip}
+.hero .in{padding:clamp(28px,5vw,60px) max(5vw,16px) 0;max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hero p{font-size:clamp(17px,2vw,20px);font-weight:700;line-height:1.6;max-width:23em;margin:.7em 0 0;position:relative}
+.hero h1{position:relative}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0;position:relative}
+.facts li{background:var(--bg);border-radius:8px;padding:5px 12px;font-weight:900;margin:0}
+.hero svg{display:block;width:100%;height:auto;overflow:visible}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}.hero .txt{align-self:start;padding-bottom:150px}}
+
+/* 目次 */
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav div{display:flex;gap:2px;overflow-x:auto;max-width:1120px;margin:auto;padding:0 8px;scrollbar-width:none}
+nav a{flex:none;padding:12px;min-height:48px;font-weight:700;font-size:15px;text-decoration:none;line-height:24px}
+nav a:hover{text-decoration:underline}
+
+/* 流れ */
+.sun{background:var(--sun)}
+.flow{list-style:none;counter-reset:f;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow li{counter-increment:f;background:var(--suncard);border-radius:12px;padding:16px;margin:0;font-size:15px;line-height:1.65}
+.flow li::before{content:counter(f);font:400 26px/1 "Dela Gothic One",sans-serif;display:block;margin-bottom:8px}
+.flow li b{display:block;font-size:17px;line-height:1.4;margin-bottom:4px}
+.flow li:last-child{grid-column:span 2}
+.flow .loop{outline:4px solid var(--red);outline-offset:-4px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px}.flow li::before{grid-row:1/9}.flow li:last-child{grid-column:auto}}
+
+/* マス */
+.cells{display:grid;gap:0;margin-top:20px;border-top:2px solid var(--ink)}
+.cells>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cells p{margin:0}
+.sq{border-radius:8px;min-height:74px;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.35;padding:8px;color:#14232d;background:var(--road)}
+.sq.red{background:var(--red);color:#fff}.sq.blue{background:var(--blue)}.sq.pink{background:var(--pink)}.sq.stop{background:#f39a1d}.sq.mp{background:var(--mp);color:#fff;font:400 26px/1 "Dela Gothic One",sans-serif}
+@media(max-width:520px){.cells>div{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}.sq{font-size:15px}}
+.ex{margin-top:30px;background:var(--pale);border-radius:14px;padding:20px}
+.lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:46px 0 12px;position:relative}
+.lane .sq{border-radius:4px;font-size:14px;min-height:64px;padding:4px}
+.lane svg{position:absolute;left:1%;width:18%;max-width:92px;bottom:calc(100% - 16px)}
+.ex ol{margin:0;padding-left:1.4em}
+
+/* 数字 */
+.nums{margin-top:20px;border-top:2px solid var(--ink)}
+.nums div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 24px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.nums b{line-height:1.4}.nums small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.dots{display:flex;gap:4px}
+.dots i{font:900 14px/28px "Zen Kaku Gothic New",sans-serif;width:28px;height:28px;border-radius:50%;text-align:center;color:var(--soft);border:1px solid var(--line);line-height:26px}
+.dots i.on{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:760px){.nums div{grid-template-columns:minmax(0,1fr)}.nums span{font-size:15px}}
+
+/* お仕事 */
+.pale{background:var(--pale)}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px;padding:0;list-style:none}
+.jobs li{background:var(--card);border-radius:10px;padding:12px 14px;margin:0;font-weight:900;line-height:1.4}
+.jobs small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.jobs .n{display:block;font-size:19px}
+@media(max-width:620px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{padding:12px 10px}.jobs .n{font-size:17px}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);line-height:1.6}
+thead th{border-bottom:2px solid currentColor;font-weight:900}
+tbody th{font-weight:900}
+td.r,th.r{text-align:right;padding-right:0}
+.mt{margin-top:34px}
+
+/* 約束手形 */
+.loan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+.loan li{background:var(--pale);border-radius:12px;padding:14px;margin:0;line-height:1.5;font-size:15px}
+.loan .n{display:block;font:400 clamp(17px,3.4vw,26px)/1.3 "Dela Gothic One",sans-serif}
+.loan li:last-child{background:var(--red);color:#fff}
+@media(max-width:560px){.loan{grid-template-columns:minmax(0,1fr)}}
+
+/* みくじ */
+.kuji{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px;padding:0;list-style:none}
+.kuji li{margin:0;background:#fdeee9;color:#3a1216;border:2px solid #c8152d;border-radius:6px;padding:14px 10px;text-align:center;font-size:14px;line-height:1.55}
+.kuji b{display:block;font:400 32px/1.2 "Dela Gothic One",sans-serif;color:#c8152d}
+.kuji .n{font-size:17px;font-weight:900;display:block;white-space:normal;line-height:1.45}
+@media(max-width:620px){.kuji{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 決算・ゴール */
+.deep{background:var(--deep);color:#fff}
+.deep{--line:rgb(255 255 255/.28);--soft:#cfe8d8}
+.prize{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin:14px 0 6px;padding:0;list-style:none}
+.prize li{margin:0;text-align:center;font-weight:900;line-height:1.35}
+.prize i{display:block;background:var(--road);border-radius:6px 6px 0 0;margin-top:6px}
+.prize .n{font-size:clamp(14px,3.4vw,19px)}
+.sum{background:light-dark(#fff,#0b2a19);color:light-dark(#12242f,#fff);border-radius:14px;padding:18px 20px;--line:light-dark(#c9d6dd,#2b5a3e);--soft:light-dark(#4b606d,#cfe8d8)}
+.sum tr:last-child>*{border:0;font-size:20px;font-weight:900;padding-bottom:0}
+
+/* 島 */
+.sea{background:var(--sea);color:#fff;--soft:#d6ecfa}
+.route{list-style:none;counter-reset:r;margin:16px 0 0;padding:0}
+.route li{counter-increment:r;position:relative;padding:0 0 16px 44px;margin:0}
+.route li::before{content:counter(r);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--road);color:#14232d;text-align:center;font-weight:900;line-height:30px;z-index:1}
+.route li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:4px;background:var(--road)}
+.isles{display:grid;gap:12px;margin:0;padding:0;list-style:none;align-content:start}
+.isles li{margin:0;background:light-dark(#ffe9ad,#4a3c12);color:light-dark(#2a2208,#fff3cf);border-radius:26px 34px 22px 38px/34px 24px 36px 26px;padding:18px 24px;line-height:1.6}
+
+.names{columns:260px;column-gap:36px;margin-top:12px}
+.warn{border:3px solid var(--red);border-radius:12px;padding:16px 20px;margin-bottom:26px}
+.warn b{color:var(--redink)}
+footer{font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="car" viewBox="0 0 120 78">
+  <g stroke-linecap="round" stroke-width="10"><path d="M46 38V26" stroke="#2f7be0"/><path d="M66 38V26" stroke="#f08bb4"/><path d="M84 40V32" stroke="#fff"/></g>
+  <circle cx="46" cy="15" r="9" fill="#2f7be0"/><circle cx="66" cy="15" r="9" fill="#f08bb4"/><circle cx="84" cy="22" r="7.5" fill="#fff"/>
+  <path d="M6 58c0-14 8-20 22-21l8-4h54c6 1 9 5 11 9 9 2 14 7 14 16v6H6z" fill="#d8232f"/><path d="M6 58h109v7H6z" fill="#a51420"/><path d="M36 33h54c5 1 8 4 10 8H28z" fill="#f4606a"/>
+  <circle cx="30" cy="65" r="12" fill="#1d2a33"/><circle cx="92" cy="65" r="12" fill="#1d2a33"/><circle cx="30" cy="65" r="5" fill="#d5dfe5"/><circle cx="92" cy="65" r="5" fill="#d5dfe5"/>
+</symbol></svg>
+
+<header class="hero"><div class="in">
+  <div class="txt">
+    <h1>人生ゲーム ミラクルドリームの遊び方</h1>
+    <p>早くゴールした人ではなく、最後にいちばんお金を持っている人の勝ち。</p>
+    <ul class="facts"><li>2〜6人</li><li>6才以上</li><li>最初のお金は $5,000</li></ul>
+  </div>
+  <svg viewBox="0 0 720 470" role="img" aria-label="緑の山を黄色い道がぐるりと登り、頂上にゴールの旗が立つイラスト。手前にルーレットと自動車ゴマ">
+    <g fill="light-dark(#fff,#2a5578)"><path d="M40 90a26 26 0 0 1 48-12 32 32 0 0 1 58 8 20 20 0 0 1 8 38H48a18 18 0 0 1-8-34z"/><path d="M596 62a22 22 0 0 1 41-10 27 27 0 0 1 49 7 17 17 0 0 1 7 32h-90a16 16 0 0 1-7-29z"/></g>
+    <path d="M-2000 352Q-700 300 60 338T800 326T3000 350V900H-2000z" fill="var(--grass)"/>
+    <path d="M-2000 432Q-500 404 200 424T900 418T3000 430V900H-2000z" fill="var(--grass2)"/>
+    <!-- 山：下の段 -->
+    <path d="M150 312L128 372A262 62 0 0 0 652 372L630 312z" fill="var(--hill)"/><path d="M500 320L520 420A262 62 0 0 0 652 372L630 312z" fill="var(--hill2)"/>
+    <ellipse cx="390" cy="312" rx="240" ry="56" fill="var(--hilltop)"/>
+    <g fill="none" stroke-width="30"><ellipse cx="390" cy="312" rx="218" ry="47" stroke="var(--road)"/><ellipse cx="390" cy="312" rx="218" ry="47" stroke="#8a6d00" pathLength="100" stroke-dasharray=".35 4.65"/><ellipse cx="390" cy="312" rx="218" ry="47" stroke="var(--red)" pathLength="100" stroke-dasharray="4.65 95.35" stroke-dashoffset="-15.35"/><ellipse cx="390" cy="312" rx="218" ry="47" stroke="var(--blue)" pathLength="100" stroke-dasharray="4.65 95.35" stroke-dashoffset="-30.35"/></g>
+    <!-- 中の段 -->
+    <path d="M252 222L238 296A152 34 0 0 0 542 296L528 222z" fill="var(--hill)"/><path d="M456 226L466 325A152 34 0 0 0 542 296L528 222z" fill="var(--hill2)"/>
+    <ellipse cx="390" cy="222" rx="138" ry="32" fill="var(--hilltop)"/>
+    <g fill="none" stroke-width="22"><ellipse cx="390" cy="222" rx="122" ry="25" stroke="var(--road)"/><ellipse cx="390" cy="222" rx="122" ry="25" stroke="#8a6d00" pathLength="100" stroke-dasharray=".5 7.83"/><ellipse cx="390" cy="222" rx="122" ry="25" stroke="var(--pink)" pathLength="100" stroke-dasharray="7.83 92.17" stroke-dashoffset="-25.5"/></g>
+    <!-- 上の段 -->
+    <path d="M326 142L316 210A74 17 0 0 0 464 210L454 142z" fill="var(--hill)"/><path d="M420 146L426 226A74 17 0 0 0 464 210L454 142z" fill="var(--hill2)"/>
+    <ellipse cx="390" cy="142" rx="64" ry="16" fill="var(--road)"/>
+    <path d="M388 142V44" stroke="light-dark(#5a4632,#d8c7a8)" stroke-width="6" stroke-linecap="round"/><path d="M390 46h104l-20 25 20 25H390z" fill="var(--red)"/><text x="432" y="79" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="inherit">ゴール</text>
+    <!-- コマ・入口 -->
+    <use href="#car" x="196" y="284" width="104" height="68"/>
+    <g transform="translate(496 396)"><rect x="-92" y="-21" width="184" height="42" rx="8" fill="light-dark(#fff,#0c1a24)"/><text text-anchor="middle" y="7" font-size="19" font-weight="900" fill="var(--ink)" font-family="inherit">決算をして山へ</text></g>
+    <!-- ルーレット -->
+    <g transform="translate(130 408)"><ellipse cy="14" rx="118" ry="44" fill="var(--hill2)"/><ellipse rx="118" ry="44" fill="#fff"/><g id="wheel" transform="scale(1 .37)"></g><ellipse cy="-6" rx="20" ry="9" fill="#d5dfe5"/><path d="M-20-6v8a20 9 0 0 0 40 0v-8a20 9 0 0 1-40 0z" fill="#9fb0ba"/></g>
+  </svg>
+</div></header>
+
+<nav aria-label="目次"><div>
+  <a href="#flow">流れ</a><a href="#setup">準備</a><a href="#cells">マス</a><a href="#nums">当たり数字</a><a href="#jobs">お仕事</a><a href="#mp">MP</a><a href="#money">お金と借金</a><a href="#life">結婚・家</a><a href="#cards">カードとみくじ</a><a href="#goal">決算とゴール</a><a href="#island">追加ボード</a><a href="#box">入っているもの</a>
+</div></nav>
+
+<main>
+<section class="band sun" id="flow"><div class="in">
+  <h2>7ステップで1ゲーム</h2>
+  <p>赤いわくの3つを、順番にくり返していくだけ。</p>
+  <ol class="flow">
+    <li><b>銀行家を決める</b>じゃんけんで1人。お金の出し入れを担当する人。全員に $5,000 ずつ配る。</li>
+    <li class="loop"><b>ルーレットを回す</b>銀行家から時計回りに順番がくる。</li>
+    <li class="loop"><b>車を進める</b>出た数だけ、矢印の方向へ。</li>
+    <li class="loop"><b>マスの指示にしたがう</b>止まったマスに書いてあるとおりにする。</li>
+    <li><b>山の入口で決算</b>全員かならず止まって、乗っている家族の分のお金をもらい、借金を返す。</li>
+    <li><b>全員ゴールで終了</b>3着までに着いた人は賞金がもらえる。</li>
+    <li><b>お金を数えて勝負</b>おみくじのルーレットに挑戦したあと、家とキセキのカードをお金に換算。合計がいちばん多い人の勝ちで、2位から下も金額順。</li>
+  </ol>
+</div></section>
+
+<section class="band" id="setup"><div class="in">
+  <h2>遊ぶ前の準備</h2>
+  <div class="two">
+    <div>
+      <h3>盤を組み立てる</h3>
+      <ul>
+        <li>山パーツ3個を大きい順に重ねて、ミラクルマウンテンを作る。</li>
+        <li>山と家4個を、ゲーム盤のくぼみに置く。</li>
+        <li>お札立てトレーにシートを敷いて、お金・約束手形・自動車保険を並べる。</li>
+      </ul>
+      <h3 style="margin-top:22px">1人ずつ用意する</h3>
+      <ul>
+        <li>好きな色の車を1台と、同じ色の旗を1本。</li>
+        <li>自分の分の人物ピンを1本、車にさす。</li>
+        <li>自動車保険に入りたい人は $1,000 払って1枚もらう。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>カードを盤の横に並べる</h3>
+      <table><thead><tr><th>カード</th><th>置き方</th></tr></thead><tbody>
+        <tr><th>職業・転職カード</th><td>ランクアップ前の、緑1色の面を上に</td></tr>
+        <tr><th>ミラクルポイント（MP）</th><td>内容が見える面を上に</td></tr>
+        <tr><th>キセキのカード</th><td>内容が見える面を上に</td></tr>
+        <tr><th>人生ミラクルみくじ</th><td>運勢が見えないように伏せる</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:12px">説明書に出てくる「場」は、この盤の横の共有スペースのこと。だれかの手持ちのことではないよ。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cells" style="padding-top:0"><div class="in">
+  <h2>マスは色とマークで見分ける</h2>
+  <div class="cells">
+    <div><span class="sq red">給料日</span><p><b>通り過ぎるだけでも給料がもらえる。</b>書いてある指示もやる。「ちょうど止まったら給料が倍額」と書かれた給料日もある。</p></div>
+    <div><span class="sq stop">ストップ！</span><p><b>数が余っていても、かならず止まる。</b>「結婚!?」「ランクアップ・転職 給料日」「決算 ミラクルマウンテン入口」の3つ。追加ボードには「ミラクル諸島へ渡れマス？」もある。</p></div>
+    <div><span class="sq blue">キセキの<br>カード</span><p>指示どおりにできたら、書かれているカードがもらえる。<b>早い者勝ち</b>で、もう残っていなければもらえない。</p></div>
+    <div><span class="sq mp">MP</span><p>マスの指示をやったあと、ミラクルポイントを1枚もらう。</p></div>
+    <div><span class="sq pink">子どもを<br>迎える</span><p>子どもの人数だけピンを車にさして、みんなからお祝い金をもらう。</p></div>
+    <div><span class="sq">そのほか</span><p>お金は、とくに書かれていなければ銀行とやり取りする。</p></div>
+  </div>
+  <div class="ex">
+    <h3>例：4が出て、給料日を通り過ぎたら</h3>
+    <div class="lane"><svg viewBox="0 0 120 78" aria-hidden="true"><use href="#car"/></svg><span class="sq">いま</span><span class="sq">1</span><span class="sq red">2<br>給料日</span><span class="sq">3</span><span class="sq">4<br>止まる</span></div>
+    <ol><li>先に、給料をもらう。</li><li>赤いマスの指示をやる（「おみくじを引く」など）。</li><li>そのあとで、止まったマスの指示をやる。</li></ol>
+  </div>
+</div></section>
+
+<section class="band" id="nums" style="padding-top:0"><div class="in">
+  <h2>ルーレットの当たり数字</h2>
+  <p>「なにが出たらいいんだっけ？」となったらここ。赤い数字が当たり。</p>
+  <div class="nums" id="numlist"></div>
+</div></section>
+
+<section class="band pale" id="jobs"><div class="in">
+  <h2>お仕事で給料が決まる</h2>
+  <div class="two">
+    <div>
+      <h3>最初の就職</h3>
+      <p>スタートして止まったマスの仕事が気に入ったら、その職業カードを取る。車は<b>最初の給料日マスまで一気に進めて</b>、すぐ給料をもらう。</p>
+      <p>気に入らなければ見送ってもOK。仕事がないまま最初の給料日に着いた人は、そこからの給料が毎回 $5,000 になる。</p>
+      <p>最初の給料日では、仕事があってもなくても、給料といっしょにMPも1枚もらえる。</p>
+    </div>
+    <div>
+      <h3>カードの裏は出世したすがた</h3>
+      <p>職業カードも転職カードも、裏返すと「ランクアップ」後の仕事になって給料が上がる。たとえばアイドルは $17,000 だけど、裏のグローバルアイドルなら $45,000。</p>
+      <p>もらったときは、かならずランクアップ前の面を上にして置く。</p>
+    </div>
+  </div>
+  <h3 class="mt">説明書で金額がわかる給料</h3>
+  <ul class="jobs">
+    <li>会社員<span class="n">$12,000</span><small>職業・MP1</small></li><li>アイドル<span class="n">$17,000</span><small>職業・MP2</small></li><li>スマート農業家<span class="n">$18,000</span><small>職業・MP2</small></li><li>声優<span class="n">出た数×$3,000</span><small>職業・ルーレットで決まる</small></li><li>アスリート<span class="n">$25,000</span><small>転職・MP4</small></li><li>占い師<span class="n">$30,000</span><small>転職・MP4</small></li><li>登山家<span class="n">$30,000</span><small>転職・MP4</small></li><li>仕事なし<span class="n">$5,000</span><small>カードなし</small></li>
+  </ul>
+  <p class="note">「MP4」などは、その仕事につくのに使うMPの枚数。ほかの仕事の給料は、手元のカードを見てね。</p>
+  <h3 class="mt">給料を上げるチャンスは2種類</h3>
+  <table class="stack"><thead><tr><th>マス</th><th>ランクアップ</th><th>転職</th><th>仕事がない人</th></tr></thead><tbody>
+    <tr><th>ランクアップ・転職 給料日<br><span class="note">全員かならず止まる</span></th><td>MPを1枚使って、カードを裏返す</td><td>転職カードに書かれた枚数のMPを使って、いまのカードと交換</td><td>余っている職業カードに書かれた枚数のMPを使えば就職できる</td></tr>
+    <tr><th>ランクアップ・転職 チャレンジ<br><span class="note">ちょうど止まったときだけ</span></th><td>ルーレットで1か8が出たら、カードを裏返す</td><td>1か8が出たら、余っている転職カードから好きな仕事を選べる</td><td>1か8が出たら、余っている職業カードから好きな仕事を選べる</td></tr>
+  </tbody></table>
+  <p style="margin-top:14px">どちらのマスでも、成功したら新しい仕事の給料を、できなかったらいまの仕事の給料をもらう。</p>
+</div></section>
+
+<section class="band" id="mp"><div class="in">
+  <h2>MPは5枚まで。使い道は7つ</h2>
+  <p>ミラクルポイント（MP）は、ここぞで使えるお助けポイント。手持ちが5枚をこえたら、こえた分は盤の横にもどす。使ったMPももどす。</p>
+  <table><thead><tr><th>できること</th><th class="r">使う枚数</th></tr></thead><tbody>
+    <tr><th>仕事をランクアップ</th><td class="r">1枚</td></tr>
+    <tr><th>転職・就職</th><td class="r">カードに書かれた枚数</td></tr>
+    <tr><th>キセキのカードをもらう</th><td class="r">マスに書かれた枚数</td></tr>
+    <tr><th>マスの支払いなどを免除してもらう</th><td class="r">マスに書かれた枚数</td></tr>
+    <tr><th>追加ボードで、ミラクル諸島へ渡る</th><td class="r">1枚</td></tr>
+    <tr><th>決算で返せない借金をなくす</th><td class="r">2枚</td></tr>
+    <tr><th>ゴールの着順賞金を2倍にする</th><td class="r">持っているだけでOK</td></tr>
+  </tbody></table>
+  <p style="margin-top:16px"><b>山に入る前に、最低1枚は残しておくのがおすすめ。</b>1着なら、それだけで賞金が $100,000 ふえる。</p>
+</div></section>
+
+<section class="band" id="money" style="padding-top:0"><div class="in">
+  <h2>借金は、決算の前に返すとお得</h2>
+  <p>お金が足りなくなったら銀行から借りられる。借りた印に「約束手形」を受け取る。</p>
+  <ul class="loan">
+    <li>借りる<span class="n">$20,000</span>ごとに、約束手形を1枚受け取る</li>
+    <li>途中で返す<span class="n">$20,000</span>ごとに、約束手形を1枚返す。自分の番ならいつでもOK</li>
+    <li>決算まで残すと<span class="n">$25,000</span>1枚ごとに利息つきで払う</li>
+  </ul>
+  <p>例：$60,000 借りると約束手形は3枚。途中で返せば $60,000、決算まで持っていると $75,000。</p>
+  <h3 class="mt">自動車保険は1人1回だけ</h3>
+  <p>$1,000 で入れて、保険が使えるマスで支払いが免除になる。使ったら銀行にもどして、同じゲーム中はもう入れない。</p>
+</div></section>
+
+<section class="band pale" id="life"><div class="in">
+  <h2>結婚・子ども・夢のマイホーム</h2>
+  <div class="two">
+    <div>
+      <h3>結婚はルーレットしだい</h3>
+      <p>「結婚!?」マスには全員止まる。偶数が出たら結婚して、パートナーのピンを助手席にさす。奇数なら結婚しない。</p>
+      <p>そのあと「ラッキーコース」か「チャレンジコース」を選び、車をコースの前に置いて次の番を待つ。</p>
+      <p>ピンの色は、パートナーも子どもも好きに選んでいい。<b>乗っている家族は、決算で1人 $50,000 になる。</b></p>
+      <p class="note">車のまん中にある、つき抜けた2つの穴は窒息事故を防ぐためのもの。ピンでふさがないでね。</p>
+    </div>
+    <div>
+      <h3>家は最後に2倍の価値になる</h3>
+      <p>家を買える給料日マスに止まるか、通り過ぎたら買うチャンス。盤に書かれた金額を銀行に払って、自分の旗を立てる。</p>
+      <ul>
+        <li>早い者勝ち。旗が立っている家はもう買えない。</li>
+        <li>$80,000 の家だけは特別で、6人まで買える。</li>
+        <li>借金をして買ってもいい。</li>
+        <li>ゲーム終了後、<b>買った金額の2倍</b>で計算する。</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cards"><div class="in">
+  <h2>キセキのカードと、おみくじ</h2>
+  <div class="two">
+    <div><h3>キセキのカード</h3>
+      <p>全部で30枚。最後に、カードに書かれた金額がそのままお金になる。青いマスのほか、「キセキのカードチャレンジ」のマスで10を出すと、余っているカードから好きな1枚を選べる。カードが余っていなければ、挑戦はできない。</p></div>
+    <div><h3>人生ミラクルみくじ</h3>
+      <p>持てるのは1人1枚。引けるマスに来たら、伏せたまま選ぶ。引き直すときは、新しいのを選んでから前の1枚を伏せてもどし、ほかと混ぜる。運勢でもらえる金額が変わるマスもある。</p></div>
+  </div>
+  <h3 class="mt">おみくじの本番は、全員ゴールしたあと</h3>
+  <p>持っているおみくじの「キセキナンバー」をねらって、着順に1回ずつルーレットを回す。</p>
+  <ul class="kuji">
+    <li><b>大吉</b>2枚入り<span class="n">1〜8が出れば</span><span class="n">$300,000</span></li>
+    <li><b>中吉</b>3枚入り<span class="n">当たりが出れば賞金</span>数字と金額はカードを見てね</li>
+    <li><b>吉</b>3枚入り<span class="n">3・5・7が出れば</span><span class="n">$50,000</span></li>
+    <li><b>凶</b>2枚入り<span class="n">3〜9が出ればセーフ</span>ほかの数字だと、キセキのカードを1枚失う</li>
+  </ul>
+  <p class="note">凶でも、キセキのカードを1枚も持っていなければ何も起こらない。</p>
+</div></section>
+
+<section class="band deep" id="goal"><div class="in">
+  <h2>決算から、ゴールと勝ち負けまで</h2>
+  <div class="two">
+    <div>
+      <h3>山の入口で決算</h3>
+      <p>全員かならず止まって、この順番で計算する。</p>
+      <ol style="margin:0 0 1em;padding-left:1.3em">
+        <li>自分以外に車に乗っている人、1人につき $50,000 もらう。</li>
+        <li>約束手形1枚につき $25,000 払って、借金を返す。</li>
+      </ol>
+      <p><b>返せないとき</b>は、MPを2枚使えば借金が消える。それもできなければ、お金・約束手形・キセキのカード・家を全部銀行にもどして、次の番を待つ。</p>
+    </div>
+    <div>
+      <h3>ゴールの着順賞金</h3>
+      <p style="margin:0">数が余ってもゴールできる。MPを1枚でも持っていれば、この金額の2倍。</p>
+      <ul class="prize">
+        <li><span class="n">$100,000</span><i style="height:100px"></i>1着</li><li><span class="n">$50,000</span><i style="height:50px"></i>2着</li><li><span class="n">$30,000</span><i style="height:30px"></i>3着</li><li><span class="n">なし</span><i style="height:3px"></i>4着から</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:20px"><b>先にゴールしても、ひまにならない。</b>全員がゴールするまで、自分の番がくるたびに好きな数字を1つ言ってルーレットを回し、当たれば $20,000 もらえる。</p>
+  <div class="sum mt">
+    <h3>最後の計算の例</h3>
+    <table><tbody>
+      <tr><th>手元のお金</th><td class="r n">$230,000</td></tr>
+      <tr><th>1着の賞金<br><span class="note">MPを持っていたので2倍</span></th><td class="r n">$200,000</td></tr>
+      <tr><th>おみくじ「吉」で当たり</th><td class="r n">$50,000</td></tr>
+      <tr><th>夢のマイホーム<br><span class="note">$120,000 で買った家の2倍</span></th><td class="r n">$240,000</td></tr>
+      <tr><th>キセキのカード2枚<br><span class="note">奇跡の1mm $50,000 と、オスの三毛猫 $45,000</span></th><td class="r n">$95,000</td></tr>
+      <tr><th>合計</th><td class="r n">$815,000</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="band sea" id="island"><div class="in">
+  <h2>もっと長く遊ぶなら、追加ボード</h2>
+  <p class="lead">「ミラクルアイランド」は、つけても、つけなくても遊べる。短く終わらせたい日は、メインの盤だけでOK。</p>
+  <div class="two" style="margin-top:24px">
+    <div>
+      <h3>つなげ方と、まわり方</h3>
+      <p>メインの盤の「ランクアップ・転職 給料日」と、島の「入口・出口」がとなり合うように並べる。</p>
+      <ol class="route">
+        <li>「ランクアップ・転職 給料日」の指示をやったら、島の入口へ進んで次の番を待つ。</li>
+        <li>次の番からルーレットを回して、島を進む。</li>
+        <li>「ミラクル諸島へ渡れマス？」で全員ストップ。MPを1枚使えば、3つの島から1つ選んで挑戦できる。</li>
+        <li>挑戦が終わったら「本島へ戻りマス」で次の番を待つ。</li>
+        <li>出口まで来たら「ランクアップ・転職 給料日」にもどって、次の番を待つ。その次からはメインの盤。</li>
+      </ol>
+    </div>
+    <div>
+      <h3>ミラクル諸島の3つの挑戦</h3>
+      <ul class="isles">
+        <li><b>ビッグボーナスチャレンジ</b><br>1が出たら $1,000,000。</li>
+        <li><b>転職チャレンジ</b><br>偶数が出たら、余っている転職カードから好きな仕事に転職。仕事がなくても挑戦できる。いまのカードは先にもどす。</li>
+        <li><b>キセキのカードチャレンジ</b><br>3・5・7・9が出たら、次の5枚のうち余っているものを1枚。生きた恐竜、夢の扉、何でも甘くなるミラクルフルーツ、ついに解明!ピラミッドの謎、キセキレイ。</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="box"><div class="in">
+  <div class="warn"><b>小さい子がいるおうちへ</b><br>小さな部品があって、飲みこみや窒息の危険がある。3才未満の子には絶対にわたさず、遊んだあとも手の届かない場所にしまってね。ピンを耳や鼻に入れない、ビニール袋を頭からかぶらないことも約束。</div>
+  <h2>箱に入っているもの</h2>
+  <div class="two">
+    <table><tbody>
+      <tr><th>ルーレット付きゲーム盤</th><td class="r">1枚</td></tr><tr><th>追加ボード（ミラクルアイランド）</th><td class="r">1枚</td></tr><tr><th>山パーツ</th><td class="r">3個</td></tr><tr><th>家</th><td class="r">4個</td></tr><tr><th>自動車ゴマ（6色）</th><td class="r">6個</td></tr><tr><th>旗（6色）</th><td class="r">6本</td></tr><tr><th>人物ピン（6色×10本）</th><td class="r">60本</td></tr><tr><th>お札立てトレー</th><td class="r">1個</td></tr><tr><th>お札立てシート</th><td class="r">3枚</td></tr>
+    </tbody></table>
+    <table><tbody>
+      <tr><th>職業カード<br><span class="note">会社員×4、声優、医師、AIクリエイター、スマート農業家、アイドル、ゲーム配信者</span></th><td class="r n">10枚</td></tr><tr><th>転職カード<br><span class="note">アスリート、登山家、漫画家、レスキュー隊、占い師、AI政治家</span></th><td class="r n">6枚</td></tr><tr><th>キセキのカード</th><td class="r n">30枚</td></tr><tr><th>ミラクルポイント（MP）</th><td class="r n">30枚</td></tr><tr><th>人生ミラクルみくじ</th><td class="r n">10枚</td></tr><tr><th>自動車保険</th><td class="r n">8枚</td></tr><tr><th>お金<br><span class="note">$1,000 から $1,000,000 までの7種類と約束手形</span></th><td class="r n">1セット</td></tr>
+    </tbody></table>
+  </div>
+  <h3 class="mt">キセキのカード30枚の名前</h3>
+  <p class="note" style="margin:0">なくなっていないか数えるときにどうぞ。金額は、公式資料の写真で読み取れたものだけのせているよ。</p>
+  <ul class="names" id="names"></ul>
+</div></section>
+</main>
+
+<footer class="band pale"><div class="in">
+  <p><b>このページは、公式の説明書をもとに書き直した非公式のまとめです。</b>細かい判定で迷ったら、箱に入っている説明書や盤の文字を優先してください。中吉の金額や家の値段の一覧などは、説明書にのっていませんでした。</p>
+  <p>参照したもの（2026年12月31日に確認）：<br>
+  <a href="https://www.takaratomy.co.jp/support/manual/jinseigame/2026110416285.html">タカラトミー公式 取扱説明書のページ（PDFあり）</a><br>
+  <a href="https://www.takaratomy.co.jp/product_release/pdf/p260916.pdf">タカラトミー ニュースリリース（2026年9月16日・PDF）</a><br>
+  <a href="https://www.takaratomy.co.jp/products/jinsei/product/miracle/">公式の商品ページ</a></p>
+  <p>部品や故障の相談：タカラトミーグループお客様相談室 0570-041031（月〜金の10〜17時、土日・祝日を除く）</p>
+  <p style="margin:0">「人生ゲーム」は株式会社タカラトミーの商品です。© 1968, 2026 Hasbro. © TOMY</p>
+</div></footer>
+
+<script>
+{
+  const $=i=>document.getElementById(i);
+  // ルーレット（イラスト）
+  const cols=['#e23b48','#ffd21f','#3fa9e0','#f39a1d','#4fb562'];
+  $('wheel').innerHTML=[...Array(10)].map((_,k)=>{
+    const p=(a,r)=>[Math.cos(a*Math.PI/180)*r,Math.sin(a*Math.PI/180)*r].map(v=>v.toFixed(1)).join(' ');
+    const a=k*36-90,m=a+18,[x,y]=p(m,80).split(' ');
+    return `<path d="M0 0L${p(a,106)}A106 106 0 0 1 ${p(a+36,106)}z" fill="${cols[k%5]}"/><text x="${x}" y="${y}" dy="13" text-anchor="middle" font-size="36" font-weight="900" fill="#14232d">${k+1}</text>`}).join('');
+  // 当たり数字
+  const N=[
+    ['結婚!?','全員かならず止まる',[2,4,6,8,10],'結婚する。はずれなら結婚しない'],
+    ['ランクアップ・転職チャレンジ','ちょうど止まったとき',[1,8],'ランクアップか転職ができる'],
+    ['キセキのカードチャレンジ','メインの盤',[10],'余っているカードから好きな1枚'],
+    ['ビッグボーナスチャレンジ','追加ボード',[1],'$1,000,000 もらう'],
+    ['転職チャレンジ','追加ボード',[2,4,6,8,10],'余っている転職カードから選べる'],
+    ['キセキのカードチャレンジ','追加ボード',[3,5,7,9],'決まった5枚のうち、余っている1枚'],
+    ['おみくじ「大吉」','全員ゴールしたあと',[1,2,3,4,5,6,7,8],'$300,000 もらう'],
+    ['おみくじ「吉」','全員ゴールしたあと',[3,5,7],'$50,000 もらう'],
+    ['おみくじ「凶」','全員ゴールしたあと',[3,4,5,6,7,8,9],'セーフ。はずれるとキセキのカードを1枚失う']];
+  $('numlist').innerHTML=N.map(([t,w,h,r])=>`<div><b>${t}<small>${w}</small></b><p class="dots" style="margin:0" role="img" aria-label="当たりは${h.join('、')}">${[...Array(10)].map((_,i)=>`<i${h.includes(i+1)?' class="on"':''}>${i+1}</i>`).join('')}</p><span>${r}</span></div>`).join('');
+  // キセキのカード
+  const K='奇跡の1mm:50,000|9匹兄弟?!九黄卵:40,000|運転する犬|幸せ2倍!八つ葉のクローバー|大逆転の金トロフィー|入手困難なぬいぐるみ|キセキレイ|パワーストーン|奇跡のダンス|ひろった金星:25,000|公開された宇宙人|絶対に打てるバット|子どもの落書きアート|オスの三毛猫:45,000|夢のグループ|夢の秘密基地|夢の扉|まんまるな虹:130,000|天空の奇跡オーロラ|次世代エネルギー|まるで人!人間大根:35,000|千年に一度咲く奇跡の花|何でも甘くなるミラクルフルーツ|超高レートなぷっくりシール:90,000|自動全身洗濯奇跡のお風呂:120,000|夢の12連休:120,000|生きた恐竜|ついに解明!ピラミッドの謎|夢のワンホールケーキ:35,000|奇跡の柔らかさスクイーズ';
+  $('names').innerHTML=K.split('|').map(s=>{const[a,b]=s.split(':');return`<li>${a}${b?` <b class="n">$${b}</b>`:''}</li>`}).join('');
+  // スマホで表の見出しを各セルに出す
+  for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+}
+</script>
+<style>
+@media(max-width:860px){.stack thead{display:none}.stack tr{display:block;border-bottom:2px solid var(--line);padding:12px 0}.stack th,.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:900;font-size:14px;color:var(--soft)}}
+</style>
+</body>
+</html>
